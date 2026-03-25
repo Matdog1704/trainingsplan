@@ -99,8 +99,8 @@ body{padding-bottom:20px}
 .ex-info span{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:4px}
 .ex-img{
   width:100%;max-height:160px;object-fit:contain;border-radius:10px;
-  margin-bottom:10px;background:#0d1b2a;cursor:pointer;
-  display:block;
+  margin-bottom:10px;background:#f0f0f0;cursor:pointer;
+  display:block;padding:6px;
 }
 .ex-img.collapsed{max-height:60px;opacity:0.6}
 .ex-note{
@@ -209,7 +209,6 @@ body{padding-bottom:20px}
   <div class="timer-time" id="timerDisplay">00:00</div>
   <div class="timer-label">Pause</div>
 </div>
-
 <script>
 (function(){
   "use strict";
@@ -245,22 +244,22 @@ body{padding-bottom:20px}
     {section:'Aufwärmen', warmup:true, name:'Crosstrainer / Rudergerät', muscle:'Kardio', sets:0, reps:'5 Min.', pause:0, note:'Lockeres Tempo zum Aufwärmen'},
     {section:'Brust', name:'Chest Press (Precor)', muscle:'Brust', sets:3, reps:'12-15', pause:90, note:'Kontrollierte Bewegung, Rücken anlehnen', img:'https://wger.de/media/exercise-images/192/Bench-press-1.png'},
     {section:'Brust', name:'Kabelzug Flys (Cable X-Over)', muscle:'Brust', sets:3, reps:'12-15', pause:60, note:'Leichtes Gewicht, Dehnung spüren', img:'https://wger.de/media/exercise-images/122/Incline-cable-flyes-1.png'},
-    {section:'Rücken', name:'Lat Pulldown (Precor)', muscle:'Rücken', sets:3, reps:'12-15', pause:90, note:'Breiter Griff, kein Schwung', img:'https://wger.de/media/exercise-images/7/Lat-pulldown-1.png'},
+    {section:'Rücken', name:'Lat Pulldown (Precor)', muscle:'Rücken', sets:3, reps:'12-15', pause:90, note:'Breiter Griff, kein Schwung', img:'https://wger.de/media/exercise-images/158/02e8a7c3-dc67-434e-a4bc-77fdecf84b49.webp'},
     {section:'Rücken', name:'Seated Row (Precor)', muscle:'Rücken', sets:3, reps:'12-15', pause:90, note:'Rücken gerade halten', img:'https://wger.de/media/exercise-images/143/Cable-seated-rows-2.png'},
     {section:'Schultern', name:'Schulterpresse (konvergierend)', muscle:'Schultern', sets:3, reps:'12-15', pause:90, note:'Nicht ins Hohlkreuz gehen', img:'https://wger.de/media/exercise-images/53/Shoulder-press-machine-2.png'},
     {section:'Schultern', name:'Reverse Pec Deck (Precor)', muscle:'Hint. Schulter', sets:3, reps:'15', pause:60, note:'Leicht, Spannung halten', img:'https://wger.de/media/exercise-images/98/Butterfly-machine-2.png'},
     {section:'Arme', name:'KH Bizeps Curls', muscle:'Bizeps', sets:2, reps:'12-15', pause:60, note:'Kurzhanteln, stehend', img:'https://wger.de/media/exercise-images/81/Biceps-curl-1.png'},
-    {section:'Arme', name:'Kabelzug Trizeps drücken', muscle:'Trizeps', sets:2, reps:'12-15', pause:60, note:'Am Cable X-Over', img:'https://wger.de/media/exercise-images/24/Cable-triceps-1.png'},
+    {section:'Arme', name:'Kabelzug Trizeps drücken', muscle:'Trizeps', sets:2, reps:'12-15', pause:60, note:'Am Cable X-Over', img:'https://wger.de/media/exercise-images/84/Lying-close-grip-triceps-press-to-chin-1.png'},
     {section:'Core', name:'Abdominal Machine (Precor)', muscle:'Bauch', sets:3, reps:'15-20', pause:60, note:'Langsam und kontrolliert', img:'https://wger.de/media/exercise-images/91/Crunches-1.png'}
   ];
 
   var dayBData = [
     {section:'Aufwärmen', warmup:true, name:'Crosstrainer / Rudergerät', muscle:'Kardio', sets:0, reps:'5 Min.', pause:0, note:'Lockeres Tempo zum Aufwärmen'},
-    {section:'Beine', name:'Seated Leg Press (Precor)', muscle:'Oberschenkel', sets:3, reps:'12-15', pause:90, note:'Füße schulterbreit, Rücken anlehnen!', warning:true, img:'https://wger.de/media/exercise-images/8/Leg-press-1.png'},
-    {section:'Beine', name:'Beinstrecker (Leg Extension)', muscle:'Quadrizeps', sets:3, reps:'12-15', pause:60, note:'Kontrolliert strecken', img:'https://wger.de/media/exercise-images/227/seated-machine-leg-extensions-large-1.png'},
+    {section:'Beine', name:'Seated Leg Press (Precor)', muscle:'Oberschenkel', sets:3, reps:'12-15', pause:90, note:'Füße schulterbreit, Rücken anlehnen!', warning:true, img:'https://wger.de/media/exercise-images/50/695ced5c-9961-4076-add2-cb250d01089e.png'},
+    {section:'Beine', name:'Beinstrecker (Leg Extension)', muscle:'Quadrizeps', sets:3, reps:'12-15', pause:60, note:'Kontrolliert strecken', img:'https://wger.de/media/exercise-images/1673/4a5bcdfa-e8d4-457f-a7e4-9a9fdff65884.png'},
     {section:'Beine', name:'Seated Leg Curl (Precor)', muscle:'Beinbeuger', sets:3, reps:'12-15', pause:60, note:'Volle Bewegung', img:'https://wger.de/media/exercise-images/117/seated-leg-curl-large-1.png'},
-    {section:'Beine', name:'Hip Adductor (Precor)', muscle:'Adduktoren', sets:3, reps:'15', pause:60, note:'Langsam zusammenführen', img:'https://wger.de/media/exercise-images/186/Thigh-adductor-1.png'},
-    {section:'Beine', name:'Hip Abductor (Precor)', muscle:'Abduktoren', sets:3, reps:'15', pause:60, note:'Gleichmäßiges Tempo', img:'https://wger.de/media/exercise-images/185/Thigh-abductor-1.png'},
+    {section:'Beine', name:'Hip Adductor (Precor)', muscle:'Adduktoren', sets:3, reps:'15', pause:60, note:'Langsam zusammenführen', img:'https://wger.de/media/exercise-images/1642/a81ad922-caf5-47f8-99b4-640cb0717436.webp'},
+    {section:'Beine', name:'Hip Abductor (Precor)', muscle:'Abduktoren', sets:3, reps:'15', pause:60, note:'Gleichmäßiges Tempo', img:'https://wger.de/media/exercise-images/1830/3b6c547c-ab3d-4472-93cf-561710279eab.jpg'},
     {section:'Rücken-Stabi', name:'Back Extension (Precor)', muscle:'Unt. Rücken', sets:2, reps:'12-15', pause:60, note:'NUR leicht! Nicht überstrecken!', warning:true, img:'https://wger.de/media/exercise-images/128/Hyperextensions-1.png'},
     {section:'Rücken-Stabi', name:'Abdominal Machine (Precor)', muscle:'Bauch', sets:3, reps:'15-20', pause:60, note:'Stützt den unteren Rücken', img:'https://wger.de/media/exercise-images/91/Crunches-1.png'}
   ];
